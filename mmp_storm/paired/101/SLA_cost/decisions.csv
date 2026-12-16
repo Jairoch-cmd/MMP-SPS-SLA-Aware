@@ -1,0 +1,9 @@
+second,policy,model,forecast_events,backlog,active_replicas,api_ms,status
+0,SLA_cost,Basic,1745.000,0,4,185,ok
+5,SLA_cost,Basic,1736.000,196,4,0,ok
+10,SLA_cost,Basic,1711.000,38,4,136,ok
+15,SLA_cost,Basic,1748.000,2,4,0,ok
+20,SLA_cost,ANN,1241.767,2,3,121,ok
+25,SLA_cost,ANN,1129.163,2435,8,0,ok
+30,SLA_cost,Basic,3819.000,1696,12,114,ok
+35,SLA_cost,Basic,1830.000,1305,7,0,ok

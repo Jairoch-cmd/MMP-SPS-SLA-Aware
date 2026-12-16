@@ -1,0 +1,9 @@
+policy=Asym2
+seconds=40
+history=60
+max_replicas=12
+service_ms=10
+capacity=100
+alpha=2.00
+reserve=0.00
+trace=C:\Users\Usuario\Documents\ChatGPT\bigdata\mmp_storm\paired\202.csv
