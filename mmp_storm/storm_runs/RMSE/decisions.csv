@@ -1,0 +1,7 @@
+second,policy,model,forecast_events,backlog,active_replicas,api_ms,status
+0,RMSE,SVM,1971.981,0,4,158,ok
+5,RMSE,SVM,1970.694,1293,7,0,ok
+10,RMSE,LR,3674.640,1770,11,125,ok
+15,RMSE,LR,3963.394,916,10,0,ok
+20,RMSE,Ridge,4161.821,338,9,104,ok
+25,RMSE,Ridge,4469.389,5,9,0,ok

@@ -1,0 +1,7 @@
+second,policy,model,forecast_events,backlog,active_replicas,api_ms,status
+0,Asym4,ANN,1996.166,0,4,153,ok
+5,Asym4,ANN,1990.164,1309,7,0,ok
+10,Asym4,LR,3674.640,1789,11,122,ok
+15,Asym4,LR,3963.394,936,10,0,ok
+20,Asym4,LR,4262.525,363,10,149,ok
+25,Asym4,LR,4598.865,6,10,0,ok

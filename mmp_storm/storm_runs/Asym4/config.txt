@@ -1,0 +1,9 @@
+policy=Asym4
+seconds=30
+history=60
+max_replicas=12
+service_ms=10
+capacity=100
+alpha=4.00
+reserve=0.00
+trace=data/synthetic_burst_101.csv
