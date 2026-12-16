@@ -6,6 +6,7 @@ import pandas as pd
 
 ROOT=Path(__file__).resolve().parent
 POLICIES={
+    "Adaptive":("adaptive",4.,0.),
     "RMSE":("rmse",1.,0.),"Asym2":("asymmetric",2.,0.),
     "Asym4":("asymmetric",4.,0.),"Asym8":("asymmetric",8.,0.),
     "SLA_cost":("sla_cost",1.,0.),"RMSE_reserve10":("rmse",1.,.1)
@@ -29,7 +30,7 @@ def main():
     if not trace.is_file(): p.error("Trace file not found")
     if a.seconds<10 or a.max_replicas<1 or not 1<=a.service_ms<=1000 or a.sla_ms<=0:
         p.error("Invalid seconds, replicas, service_ms or sla_ms")
-    if "SLA_cost" in a.policies and a.sla_ms!=1000: p.error("SLA_cost selection is calibrated to 1000 ms; use the default SLA")
+    if {"Adaptive","SLA_cost"}.intersection(a.policies) and a.sla_ms!=1000: p.error("SLA_cost selection is calibrated to 1000 ms; use the default SLA")
     if len(pd.read_csv(trace))<a.seconds+60:p.error("Need 60 history bins plus evaluation duration")
     if output.exists(): p.error("Output directory already exists; choose a fresh name")
     output.mkdir(parents=True)
@@ -48,7 +49,7 @@ def main():
         api=subprocess.Popen([sys.executable,str(ROOT/"serve_selector.py"),"--port",str(a.port)],
                              cwd=ROOT,stdout=f,stderr=subprocess.STDOUT,env=env)
         try:
-            for _ in range(100):
+            for _ in range(400):
                 if api.poll() is not None:raise RuntimeError("Predictor exited")
                 try:
                     with socket.create_connection(("127.0.0.1",a.port),timeout=.2):break
@@ -76,3 +77,4 @@ def main():
             except subprocess.TimeoutExpired:api.kill();api.wait()
     print("Results:",output/"comparison.csv")
 if __name__=="__main__":main()
+

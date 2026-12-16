@@ -15,7 +15,7 @@ def select(samples,horizon,method,alpha=4.,capacity=100,planning=5,sla=1,limit=2
         raise ValueError("prediction_number must divide 30")
     if not isinstance(planning,int) or planning<1 or horizon%planning:
         raise ValueError("planning must divide prediction_number")
-    if method not in ("rmse","asymmetric","sla_cost"):
+    if method not in ("rmse","asymmetric","sla_cost","adaptive"):
         raise ValueError("unsupported method")
     if not np.isfinite(alpha) or alpha<1 or capacity<1 or sla<1 or limit<1:
         raise ValueError("invalid alpha/capacity/sla/limit")
@@ -28,20 +28,26 @@ def select(samples,horizon,method,alpha=4.,capacity=100,planning=5,sla=1,limit=2
     history=np.vstack([predict(y[t-TRAIN:t],horizon,seed)
         for t in range(TRAIN,TRAIN+HISTORY,horizon)])
     actual=y[TRAIN:]
-    if method=="sla_cost":
+    margin=np.zeros(len(NAMES))
+    if method=="adaptive":
+        residual=(actual[:,None]-history).reshape(-1,planning,len(NAMES)).mean(axis=1)
+        margin=np.maximum(0,np.quantile(residual,alpha/(1+alpha),axis=0))
+        risk=sla_cost_scores(actual,history+margin,capacity,limit,planning,sla)
+        sc=risk+0.1*scores(actual,history,alpha)/max(actual.mean(),1)
+    elif method=="sla_cost":
         sc=sla_cost_scores(actual,history,capacity,limit,planning,sla)
     else:
         sc=scores(actual,history,1. if method=="rmse" else alpha)
     selected=int(np.argmin(sc))
-    pred=predict(y[-TRAIN:],horizon,seed)[:,selected]
+    pred=predict(y[-TRAIN:],horizon,seed)[:,selected]+margin[selected]
     return {"avg_prediction":float(pred.mean()),"predictions":pred.tolist(),
-            "selected_model":NAMES[selected],"warmup":False,
+            "margin":float(margin[selected]),"selected_model":NAMES[selected],"warmup":False,
             "scores":dict(zip(NAMES,map(float,sc)))}
 
 class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         try:
-            if self.path not in ("/rmse","/asymmetric","/sla_cost"):
+            if self.path not in ("/rmse","/asymmetric","/sla_cost","/adaptive"):
                 self.send_error(404);return
             length=int(self.headers.get("Content-Length",0))
             if not 0<length<=100000:
@@ -65,3 +71,4 @@ if __name__=="__main__":
     parser.add_argument("--host",default="127.0.0.1")
     args=parser.parse_args()
     ThreadingHTTPServer((args.host,args.port),Handler).serve_forever()
+

@@ -1,0 +1,8 @@
+.venv/
+apache-storm*/
+*.tgz
+*.log
+__pycache__/
+classes/
+logs/
+pilot*/
