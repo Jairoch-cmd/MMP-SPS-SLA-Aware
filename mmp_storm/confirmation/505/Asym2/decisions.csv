@@ -1,0 +1,9 @@
+second,policy,model,forecast_events,backlog,active_replicas,api_ms,status
+0,Asym2,Bayesian,1763.548,0,4,138,ok
+5,Asym2,Bayesian,1763.991,233,4,0,ok
+10,Asym2,Bayesian,1767.245,36,4,101,ok
+15,Asym2,Bayesian,1767.744,2,4,0,ok
+20,Asym2,LR,1728.707,2,4,94,ok
+25,Asym2,LR,1714.814,2058,8,0,ok
+30,Asym2,Bayesian,2537.202,1031,8,99,ok
+35,Asym2,Bayesian,2651.212,1093,8,0,ok

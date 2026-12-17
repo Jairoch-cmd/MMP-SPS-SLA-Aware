@@ -1,0 +1,5 @@
+emitted=20639
+acked=20639
+failed=0
+pending=0
+source_second=40

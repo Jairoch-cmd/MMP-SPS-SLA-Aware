@@ -1,0 +1,9 @@
+second,policy,model,forecast_events,backlog,active_replicas,api_ms,status
+0,Adaptive,RF,1722.292,0,4,152,ok
+5,Adaptive,RF,1722.292,234,4,0,ok
+10,Adaptive,Ridge,1827.413,37,4,106,ok
+15,Adaptive,Ridge,1832.077,2,4,0,ok
+20,Adaptive,ANN,1570.983,2,4,100,ok
+25,Adaptive,ANN,1694.303,2059,8,0,ok
+30,Adaptive,ANN,1953.736,1032,6,100,ok
+35,Adaptive,ANN,489.927,2064,6,0,ok

@@ -1,0 +1,9 @@
+second,policy,model,forecast_events,backlog,active_replicas,api_ms,status
+0,RMSE_reserve10,RF,1675.833,0,4,162,ok
+5,RMSE_reserve10,RF,1675.833,194,5,0,ok
+10,RMSE_reserve10,Bayesian,1760.230,4,4,128,ok
+15,RMSE_reserve10,Bayesian,1770.629,2,4,0,ok
+20,RMSE_reserve10,SVM,1085.258,2,3,122,ok
+25,RMSE_reserve10,SVM,1191.096,2472,8,0,ok
+30,RMSE_reserve10,Bayesian,2461.145,1661,9,135,ok
+35,RMSE_reserve10,Bayesian,2564.663,1585,9,0,ok

@@ -1,0 +1,9 @@
+second,policy,model,forecast_events,backlog,active_replicas,api_ms,status
+0,Adaptive,LR,1694.735,0,4,146,ok
+5,Adaptive,LR,1675.897,59,4,0,ok
+10,Adaptive,Bayesian,1729.778,4,4,117,ok
+15,Adaptive,Bayesian,1729.298,2,4,0,ok
+20,Adaptive,SVM,1068.868,2,3,112,ok
+25,Adaptive,SVM,1180.847,2583,8,0,ok
+30,Adaptive,ANN,2640.395,1786,9,124,ok
+35,Adaptive,ANN,3261.751,1669,10,0,ok

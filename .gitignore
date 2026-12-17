@@ -6,3 +6,10 @@ __pycache__/
 classes/
 logs/
 pilot*/
+.env*
+*.pem
+*.key
+*.jar
+*.class
+*.exe
+*.bundle
